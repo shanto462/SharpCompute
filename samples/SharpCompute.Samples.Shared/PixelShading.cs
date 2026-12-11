@@ -2,13 +2,13 @@
 namespace SharpCompute.Samples.Shared;
 
 /// <summary>
-/// Shader code that Glowfall and Pulsewake have in common: the lattice hash their procedural art is
+/// Shader code that Glowfall, Pulsewake and Breakwater have in common: the lattice hash their procedural art is
 /// built on, the RGBA8 packing of the frame they render, and the test that draws their HUD glyphs.
 /// Each game's shaders call these like their own helper methods; the generator translates a method
 /// to MSL in every shader that uses it.
 /// </summary>
 /// <remarks>
-/// This file is compiled into both games (each project links it, see their <c>.csproj</c>) rather
+/// This file is compiled into each game (each project links it, see their <c>.csproj</c>) rather
 /// than into a library they reference: a shader's helpers are translated from their C# source, so
 /// the source has to be part of the compilation that contains the shader. Nothing here keeps state,
 /// so the methods are as good on the CPU (<c>ForCpu</c>) as on the GPU.
