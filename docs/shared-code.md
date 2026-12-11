@@ -108,7 +108,7 @@ public readonly partial struct Depth(ReadWriteBuffer<float> depth, ReadOnlyBuffe
 - **The source has to be in the same project as the shader.** A helper is translated from its C#
   source, which a referenced assembly does not contain: calling a method of another assembly is build
   error `SCG0016`. To share a file between projects, link it into each one
-  (`<Compile Include="..\Shared\*.cs" LinkBase="Shared" />`), as Glowfall and Pulsewake do with
+  (`<Compile Include="..\Shared\*.cs" LinkBase="Shared" />`), as Glowfall, Pulsewake and Breakwater do with
   [`samples/SharpCompute.Samples.Shared`](../samples/SharpCompute.Samples.Shared).
 - **Shared code can do what the shader can.** `ThreadIds`, `DispatchSize` and the group built-ins,
   atomics on a buffer it is passed, barriers and SIMD-group operations all work in a static method of

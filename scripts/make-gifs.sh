@@ -5,7 +5,7 @@
 # each at most 2,000,000 bytes. A game also gets a still frame as its preview in the README's demo
 # grid, docs/screenshots/thumbs/<game>.png.
 #   scripts/make-gifs.sh                          # all of them
-#   scripts/make-gifs.sh glowfall                 # one: glowfall, pulsewake, computelab-histogram, textures-pingpong
+#   scripts/make-gifs.sh glowfall                 # one: glowfall, pulsewake, breakwater, computelab-histogram, textures-pingpong
 # Needs ffmpeg (brew install ffmpeg).
 source "$(dirname "$0")/_common.sh"
 command -v ffmpeg >/dev/null || { echo "ffmpeg not found (brew install ffmpeg)" >&2; exit 1; }
@@ -45,6 +45,14 @@ if [[ $# -eq 0 || " $* " == *" pulsewake "* ]]; then
   run_project samples/SharpCompute.Samples.Shooter --headless --frames "$WORK/pulsewake" --seconds 8 --fps "$FPS"
   COLORS=32 encode "$WORK/pulsewake/pulsewake-%04d.png" docs/pulsewake.gif 8
   still "$WORK/pulsewake/pulsewake-0061.png" pulsewake # a wave breaking up
+fi
+
+if [[ $# -eq 0 || " $* " == *" breakwater "* ]]; then
+  build samples/SharpCompute.Samples.Brawler
+  step "Breakwater: 6 s of the pilot in the first fight on the pier"
+  run_project samples/SharpCompute.Samples.Brawler --headless --frames "$WORK/breakwater" --from 9 --seconds 6 --fps "$FPS"
+  COLORS=32 encode "$WORK/breakwater/breakwater-%04d.png" docs/breakwater.gif 6
+  still "$WORK/breakwater/breakwater-0040.png" breakwater # a combo landing
 fi
 
 if [[ $# -eq 0 || " $* " == *" computelab-histogram "* ]]; then

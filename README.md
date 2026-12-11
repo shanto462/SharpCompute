@@ -198,7 +198,12 @@ full size.
 <br><code>scripts/demo-nativeinterop.sh [--headless]</code>
 <br><sub>1 toggles the particle simulation · 2 toggles the post-process · click or drag moves the ripples · S save PNG · Esc quit</sub>
 </td>
-<td width="50%" valign="top"></td>
+<td width="50%" valign="top">
+<a href="docs/breakwater.gif"><img src="docs/screenshots/thumbs/breakwater.png" width="100%" alt="Breakwater: a brawler in a teal jacket fighting a deckhand in a yellow slicker on a rainy harbor pier at night, under a green neon sign, both reflected in the wet planks"></a>
+<br><b>Breakwater</b>: an original side-scrolling brawler on a harbor pier at night. The fighters are jointed puppets of tapered capsules, posed on the CPU and drawn by a compute shader as signed distance fields with toon shading, outlines, depth order and reflections in the wet planks; rain, lamplight, neon and lightning are shader work too, and the sound is synthesized on the GPU.
+<br><code>scripts/demo-breakwater.sh [--demo] [--headless] [--check-stage]</code>
+<br><sub>arrows or WASD move · Z attack (chain a combo) · X jump (attack in the air: flying kick) · C special · walk into a reeling enemy to grab and throw it · R restart · M mute · P pause · Esc quit</sub>
+</td>
 </tr>
 </table>
 
@@ -208,6 +213,10 @@ In motion, and two more views of the Textures demo:
 <tr>
 <td width="50%" valign="top"><img src="docs/glowfall.gif" width="100%" alt="Glowfall: a lantern spirit relights a dark cavern"><br><b>Glowfall</b>: every pixel, the per-pixel light with tile shadows and every particle are computed by SharpCompute shaders, and the music and sound effects are synthesized on the GPU.</td>
 <td width="50%" valign="top"><img src="docs/pulsewake.gif" width="100%" alt="Pulsewake: a prism ship fighting a wave in a drifting nebula"><br><b>Pulsewake</b>: GPU particles, glowing vector shapes, two-level bloom and shockwave distortion, all SharpCompute shaders in one submission per frame. The same genre as <a href="https://github.com/MonoGame/MonoGame.Samples/tree/3.8.4/NeonShooter">MonoGame's NeonShooter sample</a>, here as an original game.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/breakwater.gif" width="100%" alt="Breakwater: a brawler in a teal jacket fighting a deckhand in a yellow slicker on a rainy harbor pier at night, under a green neon sign, both reflected in the wet planks, in motion: a combo, a knockdown and the rain"><br><b>Breakwater</b>: every fighter is about twenty capsules evaluated as signed distance fields, one thread per pixel, in the same submission as the lighting, the rain and the reflections. A belt-scrolling brawler, the genre of the arcade beat 'em ups, as an original game.</td>
+<td width="50%" valign="top"></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/screenshots/textures-pingpong.gif" width="100%" alt="The Textures demo's ping-pong mode: a reaction-diffusion growing from a painted stroke, computed back and forth between two read-write textures and displayed through a linear-repeat sampler"><br><b>Textures</b>: a reaction-diffusion that ping-pongs between two read-write textures while you paint into it.</td>

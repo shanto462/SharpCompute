@@ -89,6 +89,11 @@ mkdir -p "$OUT/glowfall"
 dotnet run -c Release --no-build --project samples/SharpCompute.Samples.Platformer -- --check-levels | tee "$OUT/glowfall/levels.txt"
 dotnet run -c Release --no-build --project samples/SharpCompute.Samples.Platformer -- --headless --frames "$OUT/glowfall" --seconds 8 | tee -a "$OUT/glowfall/levels.txt"
 
+step "Breakwater: the brawler plays itself headless, frames as PNG"
+mkdir -p "$OUT/breakwater"
+dotnet run -c Release --no-build --project samples/SharpCompute.Samples.Brawler -- --check-stage | tee "$OUT/breakwater/stage.txt"
+dotnet run -c Release --no-build --project samples/SharpCompute.Samples.Brawler -- --headless --frames "$OUT/breakwater" --seconds 20 | tee -a "$OUT/breakwater/stage.txt"
+
 step "Paint: scripted replay (headless)"
 SHARPCOMPUTE_PAINT_SCRIPT=samples/SharpCompute.Samples.Paint/demo-script.json SHARPCOMPUTE_PAINT_OUTPUT="$OUT/paint.png" \
   dotnet run -c Release --no-build --project samples/SharpCompute.Samples.Paint -- --headless
